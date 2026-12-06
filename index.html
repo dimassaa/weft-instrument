@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d0907">
+  <meta name="description" content="WEFT is a tiny browser loom that turns a woven pattern into a looping piece of music.">
+  <title>WEFT — a small loom for small songs</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120d09'/%3E%3Cg stroke='%23e7b25e' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M20 14v36M32 14v36M44 14v36'/%3E%3Cpath d='M16 24h32M16 40h32' stroke='%23dc8ea2'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="shell">
+    <header class="masthead">
+      <div class="title-block">
+        <p class="kicker">Atelier 07 · an instrument in wool &amp; wire</p>
+        <h1>WEFT<span class="dot">.</span></h1>
+      </div>
+      <div class="lede">
+        <p>a small loom<br>for small songs</p>
+        <p class="meta">D minor · 10 warp · 16 picks</p>
+      </div>
+    </header>
+
+    <section class="stage" aria-label="The loom">
+      <canvas id="loom" width="900" height="620" tabindex="0" aria-label="An interactive 10 by 16 woven score. Drag across a row to add stitches. Each coloured stitch plays a note."></canvas>
+      <p class="hint" id="hint">drag across the warp to weave · then press play</p>
+    </section>
+
+    <section class="controls" aria-label="Loom controls">
+      <div class="transport">
+        <button class="play" id="play" type="button" aria-label="Play the woven song">
+          <span class="play-icon" aria-hidden="true"></span>
+          <span class="play-text">weave</span>
+        </button>
+
+        <label class="tempo" for="tempo">
+          <span class="tempo-label">tempo <output id="tempoOut" for="tempo">96</output></span>
+          <input id="tempo" type="range" min="60" max="140" step="1" value="96">
+        </label>
+      </div>
+
+      <div class="dyes" id="dyes" role="group" aria-label="Yarn colour"></div>
+
+      <div class="actions">
+        <button type="button" id="random" title="Weave a new pattern for me">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg>
+          <span>re-weave</span>
+        </button>
+        <button type="button" id="save" title="Save the loom as an image">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg>
+          <span>keep</span>
+        </button>
+        <button type="button" id="clear" title="Unravel every stitch">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v5M14 11v5"/></svg>
+          <span>unravel</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p><span class="key">space</span> weave / rest <span class="sep">·</span> <span class="key">R</span> re-weave <span class="sep">·</span> <span class="key">⌫</span> undo <span class="sep">·</span> drag a stitch to unpick it</p>
+      <p class="foot-note">every stitch is a note; every colour is a voice</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
